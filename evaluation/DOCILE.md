@@ -65,6 +65,6 @@ Count blocked documents in coverage. Show conditional quality on readable docume
 
 For each experiment retain commit, dataset and split digests, software versions, settings, denominators, per-document errors, latency and resource use locally. Compare candidates on the same documents and estimate uncertainty with paired resampling by layout cluster. Record exclusions and the number of independent clusters.
 
-## Later datasets
+## Complementary evaluations
 
-DocILE provides extraction labels. A retrieval benchmark still needs questions and relevance judgments. Separate generated questions from independently authored and reviewed questions, include unanswerable cases and keep reference answers out of the index. Evaluate [FinTabNet](https://github.com/microsoft/table-transformer) for financial tables and [FinanceBench](https://github.com/patronus-ai/financebench) for financial question answering after separate access and usage reviews. Neither is integrated.
+DocILE provides extraction labels. A retrieval benchmark still needs questions and relevance judgments. Separate generated questions from independently authored and reviewed questions, include unanswerable cases and keep reference answers out of the index. See the [external evaluation protocol](EXTERNAL.md) for FinTabNet.c table structure and FinanceBench evidence retrieval. These are separate research tracks.

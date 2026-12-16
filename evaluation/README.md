@@ -1,6 +1,6 @@
 # Offline retrieval evaluation
 
-For the planned real-document evaluation, see [DocILE research protocol](DOCILE.md). The commands below cover synthetic data only.
+For real-document research, start with [Windows downloads](DOWNLOADS.md), [DocILE](DOCILE.md) and [the external evaluation protocol](EXTERNAL.md). The commands below cover synthetic data only.
 
 Run from the repository root with Python 3.12 and requirements.txt installed. No API key or external dataset is required.
 

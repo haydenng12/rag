@@ -28,4 +28,6 @@ See the [retrieval benchmark](evaluation/README.md) for synthetic evaluation com
 
 Use `python -m src inspect-pdf invoice.pdf` to check a PDF before indexing. See [layout support and limits](docs/README.md#digital-pdf-layout) for row citations, mixed pages and reindexing.
 
-[DocILE research plan](evaluation/DOCILE.md) covers the external dataset, planned parser baseline and evaluation rules. The existing CLI and tests use no DocILE files by default.
+## External research datasets
+
+See [Windows download instructions](evaluation/DOWNLOADS.md) and the [evaluation plan](evaluation/EXTERNAL.md) for DocILE, FinTabNet.c and FinanceBench. External evaluation is planned. The CLI and tests require no research downloads.

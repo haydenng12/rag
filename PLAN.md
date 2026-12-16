@@ -1,21 +1,21 @@
 # Document intelligence roadmap and handoff
 
 ## Resume
-**Phase 2 · layout-004 complete, external evaluation planned.** The [digital PDF parser](docs/README.md#digital-pdf-layout) remains unchanged. See the [DocILE inspection and protocol](evaluation/DOCILE.md) and [current handoff](workflow/04_handoff/output/docile-plan.md). This sequence supersedes the earlier recommendation to start OCR immediately.
+**Phase 2 · external research design documented.** Read the [download guide](evaluation/DOWNLOADS.md), [three-dataset protocol](evaluation/EXTERNAL.md), [DocILE inspection](evaluation/DOCILE.md) and [handoff](workflow/04_handoff/output/external-plan.md). Only DocILE inventory and sample inspection have been reported. No external evaluation has run.
 
-**Next task: eval-003** — begin with [scope](workflow/01_scope/CONTEXT.md). Validate the researcher's local DocILE release and profile training annotations before modifying extraction. No DocILE adapter or real-document scores exist yet. Keep all existing synthetic benchmarks frozen.
+**Current checkpoint** — confirm FinanceBench counts and FinTabNet.c hashes and inventory. Keep all files outside Git. Implementation starts only when requested. The next engineering task is eval-003. Preserve the parser at 9424a75 and existing synthetic baselines.
 
 ## Research sequence across milestones 2, 3 and 5
 
 | Order | Planned work | Completion evidence |
 |---|---|---|
-| 1 · eval-003 | Local DocILE adapter and profiling | ID pairing, split integrity, schema coverage, verified coordinate mapping and layout groups |
-| 2 · eval-004 | Existing parser baseline | Frozen parser and scoring protocol, coverage, per-field and line-item errors including blocked documents |
+| 1 · eval-003 | Validate datasets in stages, beginning with DocILE | Private manifests, DocILE joins and geometry, FinTabNet.c modality and split audit, FinanceBench evidence-page joins |
+| 2 · eval-004 | Freeze existing system baselines | DocILE extraction, FinanceBench page retrieval and compatible table inputs only. Report unavailable tracks and blocked documents |
 | 3 · ocr-005 | Compare local OCR options and supplied OCR | Paired recognition and amount accuracy, latency, confidence and review behavior |
-| 4 · layout-006 | Address measured layout failures | Compare on the same documents, add targeted regression cases and assess FinTabNet separately |
+| 4 · layout-006 | Address measured layout failures | Compare on the same documents, add targeted regression cases and score FinTabNet.c structure separately from page detection |
 | 5 · metadata-007 | Compare rules, layout-aware methods and constrained extraction | Per-field accuracy and provenance with fixed OCR inputs |
-| 6 · retrieval-008 | Build real-document relevance judgments | Reviewed queries, negatives, retrieval metrics and a separate FinanceBench feasibility review |
-| 7 · eval-009 | Compare components and ablations | Paired uncertainty intervals, subgroup errors, runtime costs and reproducible conclusions |
+| 6 · retrieval-008 | Build real-document relevance judgments | Reviewed queries, negatives, retrieval metrics and FinanceBench shared-corpus page retrieval and separate known-document diagnostics |
+| 7 · eval-009 | Compare components and ablations | Paired uncertainty intervals, subgroup errors, runtime costs and reproducible conclusions. Carry FinanceBench answer and citation checks into milestone 7 |
 
 These work items refine the ten milestones below. The research sequence does not authorize live client processing or deployment. Use training data for iteration and reserve validation for frozen comparisons.
 
@@ -70,3 +70,4 @@ These work items refine the ten milestones below. The research sequence does not
 - L2 · Added digital grid extraction, cell evidence, mixed-page inspection, atomic rejection and synthetic layout evaluation. Next run isolated regression checks.
 - L3 · Verified 40 tests and unchanged held-out replay. Synthetic layout probe recovered all 20 labeled cells. Continue with ocr-005.
 - D1 · Documented the reported DocILE sample and moved eval-003 and eval-004 ahead of OCR. Research plan only. No corpus verification or runtime changes.
+- D2 · Added Windows acquisition and research protocols for FinTabNet.c and FinanceBench. Pending local confirmation. No code or data changes.
