@@ -1,11 +1,11 @@
 # Document intelligence roadmap and handoff
 
 ## Resume
-**structure-001 complete locally · human review pending · Phase 1 partial.** The baseline was b02625e. The CLI, SQLite snapshots and offline defaults remain. Internal import paths changed. See [handoff](workflow/04_handoff/output/structure-001.md) and [verification](workflow/03_verify/output/structure-001.md).
+**structure-001 published on main at 1e38aca · human review pending · Phase 1 partial.** The baseline was b02625e. The CLI, SQLite snapshots and offline defaults remain. Internal import paths changed. See [handoff](workflow/04_handoff/output/structure-001.md) and [verification](workflow/03_verify/output/structure-001.md).
 
 **Next: eval-002** — start [scope](workflow/01_scope/CONTEXT.md) using [Evaluation](docs/MODULES.md#evaluation) and evaluation/datasets/smoke.json. Define a separate synthetic challenge set with more than five competing records per query, negatives, duplicates, revision conflicts, mixed currencies, multiple workspaces and paraphrases. Freeze development and held-out splits before tuning. Capture per-query failures, Recall@5/10, MRR, NDCG@10 and negative abstention. Preserve the smoke set. No external providers needed.
 
-Run from the repository root with Python 3.12 and requirements.txt installed. Use python -m scripts.check_context, python -m unittest discover -s tests -v and python -m evaluation.benchmarks.smoke. Check the latest Actions result separately. Prior hosted jobs failed without steps. No customer data, authentication, OCR, automated financial calculations or claim verification are available for a pilot yet.
+Run from the repository root with Python 3.12 and requirements.txt installed. Use python -m scripts.check_context, python -m unittest discover -s tests -v and python -m evaluation.benchmarks.smoke. Check the latest Actions result separately. [Hosted run 49720217975](https://github.com/haydenng12/rag/actions/runs/49720217975) failed without recorded steps. Check run annotations before changing tests. No customer data, authentication, OCR, automated financial calculations or claim verification are available for a pilot yet.
 
 ## Foundation checklist
 
@@ -35,3 +35,4 @@ Run from the repository root with Python 3.12 and requirements.txt installed. Us
 - M4 · Added shared agent identity, routing, module ownership and recovery instructions. The numbered workflow is for engineering handoffs. Application queries remain independent.
 - M5 · Added four stage contracts, separate rules, editable structure-001 artifacts and explicit design-only boundaries for later phases. No human review claimed.
 - M6 · Added context validation, missing-input regression, benchmark replay and CI checks. Clean exported tree passed 25 tests on Python 3.12.16. Benchmark replay matched the stored JSON byte for byte. Next run eval-002.
+- M7 · Published runtime cf8a1f7 and workflow 1e38aca with matching local and GitHub tree hashes. Job 153161722268 returned no steps and BlobNotFound on log retrieval. Cause unknown. Local checks remain reproducible. Track hosted validation separately from eval-002.

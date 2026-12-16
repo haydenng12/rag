@@ -10,3 +10,5 @@ Python 3.12.16, clean Git tree export, synthetic inputs only.
 Local disposition: ready for review. Live providers, Docker and hosted execution were outside this local check. No production assurance.
 
 Human review pending.
+
+Hosted follow-up for 1e38aca: [Actions run](https://github.com/haydenng12/rag/actions/runs/49720217975) failed. No steps were reported and job log retrieval returned BlobNotFound. No evidence that the Python tests ran remotely.
