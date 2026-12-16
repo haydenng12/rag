@@ -1,9 +1,23 @@
 # Document intelligence roadmap and handoff
 
 ## Resume
-**layout-004 complete · Phase 2 in progress.** See [verification](workflow/03_verify/output/layout-004.md), [handoff](workflow/04_handoff/output/layout-004.md) and [digital PDF limits](docs/README.md#digital-pdf-layout). Run python -m scripts.verify --heldout and python -m evaluation.benchmarks.layout. Reindex existing PDF workspaces to populate row evidence.
+**Phase 2 · layout-004 complete, external evaluation planned.** The [digital PDF parser](docs/README.md#digital-pdf-layout) remains unchanged. See the [DocILE inspection and protocol](evaluation/DOCILE.md) and [current handoff](workflow/04_handoff/output/docile-plan.md). This sequence supersedes the earlier recommendation to start OCR immediately.
 
-**Next: ocr-005** — scope readable raster invoice fixtures, compare local OCR accuracy and implement optional page-level OCR with explicit review of incomplete or uncertain results. Use synthetic inputs. Preserve frozen retrieval reports.
+**Next task: eval-003** — begin with [scope](workflow/01_scope/CONTEXT.md). Validate the researcher's local DocILE release and profile training annotations before modifying extraction. No DocILE adapter or real-document scores exist yet. Keep all existing synthetic benchmarks frozen.
+
+## Research sequence across milestones 2, 3 and 5
+
+| Order | Planned work | Completion evidence |
+|---|---|---|
+| 1 · eval-003 | Local DocILE adapter and profiling | ID pairing, split integrity, schema coverage, verified coordinate mapping and layout groups |
+| 2 · eval-004 | Existing parser baseline | Frozen parser and scoring protocol, coverage, per-field and line-item errors including blocked documents |
+| 3 · ocr-005 | Compare local OCR options and supplied OCR | Paired recognition and amount accuracy, latency, confidence and review behavior |
+| 4 · layout-006 | Address measured layout failures | Compare on the same documents, add targeted regression cases and assess FinTabNet separately |
+| 5 · metadata-007 | Compare rules, layout-aware methods and constrained extraction | Per-field accuracy and provenance with fixed OCR inputs |
+| 6 · retrieval-008 | Build real-document relevance judgments | Reviewed queries, negatives, retrieval metrics and a separate FinanceBench feasibility review |
+| 7 · eval-009 | Compare components and ablations | Paired uncertainty intervals, subgroup errors, runtime costs and reproducible conclusions |
+
+These work items refine the ten milestones below. The research sequence does not authorize live client processing or deployment. Use training data for iteration and reserve validation for frozen comparisons.
 
 ## Document intelligence checklist
 
@@ -55,3 +69,4 @@
 - L1 · Scoped layout-004 against 5afc8f6. Inspect synthetic digital and mixed documents before selecting OCR.
 - L2 · Added digital grid extraction, cell evidence, mixed-page inspection, atomic rejection and synthetic layout evaluation. Next run isolated regression checks.
 - L3 · Verified 40 tests and unchanged held-out replay. Synthetic layout probe recovered all 20 labeled cells. Continue with ocr-005.
+- D1 · Documented the reported DocILE sample and moved eval-003 and eval-004 ahead of OCR. Research plan only. No corpus verification or runtime changes.

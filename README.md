@@ -27,3 +27,5 @@ Start with [the roadmap and current handoff](PLAN.md), [task routing](CONTEXT.md
 See the [retrieval benchmark](evaluation/README.md) for synthetic evaluation commands, frozen reports and known failure cases.
 
 Use `python -m src inspect-pdf invoice.pdf` to check a PDF before indexing. See [layout support and limits](docs/README.md#digital-pdf-layout) for row citations, mixed pages and reindexing.
+
+[DocILE research plan](evaluation/DOCILE.md) covers the external dataset, planned parser baseline and evaluation rules. The existing CLI and tests use no DocILE files by default.
