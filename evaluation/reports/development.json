@@ -1,0 +1,775 @@
+{
+  "split": "development",
+  "sha256": "a02d1727524472f86187bff2b436cdd69a9a67253e46e773f4082144639727fb",
+  "summary": {
+    "positives": 24,
+    "negatives": 8,
+    "recall_at_5": 0.7142857142857143,
+    "recall_at_10": 0.8333333333333334,
+    "mrr": 0.7583333333333333,
+    "ndcg_at_10": 0.7668625831519806,
+    "negative_abstention": 0.5
+  },
+  "cases": [
+    {
+      "id": "birch/identifier",
+      "tag": "identifier",
+      "question": "Total for invoice AP-311?",
+      "expected": [
+        2
+      ],
+      "filters": {},
+      "ranked": [
+        2
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/revision",
+      "tag": "revision",
+      "question": "Current total for AP-310?",
+      "expected": [
+        0
+      ],
+      "filters": {},
+      "ranked": [
+        0,
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/revision_history",
+      "tag": "revision_history",
+      "question": "Compare both versions of AP-310",
+      "expected": [
+        0,
+        1
+      ],
+      "filters": {},
+      "ranked": [
+        0,
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/duplicate",
+      "tag": "duplicate",
+      "question": "Find AP-315",
+      "expected": [
+        6
+      ],
+      "filters": {},
+      "ranked": [
+        6,
+        6
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": [
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "birch/comparison",
+      "tag": "comparison",
+      "question": "Compare AP-316 with AP-322",
+      "expected": [
+        8,
+        14
+      ],
+      "filters": {},
+      "ranked": [
+        8,
+        14
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/currency",
+      "tag": "currency",
+      "question": "Atlas EUR software subscription",
+      "expected": [
+        11
+      ],
+      "filters": {},
+      "ranked": [
+        11,
+        12,
+        14,
+        0,
+        1,
+        9,
+        2,
+        4,
+        8,
+        15,
+        6,
+        6,
+        3,
+        18
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/explicit_filter",
+      "tag": "explicit_filter",
+      "question": "Atlas software subscription",
+      "expected": [
+        0,
+        9
+      ],
+      "filters": {
+        "currency": "USD",
+        "revision": "current"
+      },
+      "ranked": [],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_10": 0.0
+      },
+      "issues": [
+        "empty",
+        "missing_at_10"
+      ]
+    },
+    {
+      "id": "birch/multi",
+      "tag": "multi",
+      "question": "All current Atlas invoices",
+      "expected": [
+        0,
+        2,
+        3,
+        6,
+        9,
+        11,
+        14
+      ],
+      "filters": {},
+      "ranked": [
+        6,
+        6,
+        0,
+        9,
+        2,
+        3,
+        11,
+        14,
+        1,
+        18,
+        4,
+        10,
+        8,
+        15,
+        13,
+        12,
+        5
+      ],
+      "metrics": {
+        "recall_at_5": 0.5714285714285714,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 0.9132861715058802
+      },
+      "issues": [
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "birch/status",
+      "tag": "status",
+      "question": "Paid Lumen invoices",
+      "expected": [
+        5,
+        8
+      ],
+      "filters": {},
+      "ranked": [
+        8,
+        5,
+        9,
+        3,
+        14,
+        4,
+        10,
+        15,
+        13,
+        12,
+        19
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/paraphrase",
+      "tag": "paraphrase",
+      "question": "How many approvals for sending money to Atlas?",
+      "expected": [
+        18
+      ],
+      "filters": {},
+      "ranked": [
+        6,
+        6,
+        0,
+        1,
+        9,
+        2,
+        3,
+        11,
+        14,
+        18
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 0.1,
+        "ndcg_at_10": 0.2890648263178879
+      },
+      "issues": [
+        "wrong_first",
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "birch/insurance",
+      "tag": "insurance",
+      "question": "Is rising water covered at birch?",
+      "expected": [
+        16
+      ],
+      "filters": {},
+      "ranked": [],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_10": 0.0
+      },
+      "issues": [
+        "empty",
+        "missing_at_10"
+      ]
+    },
+    {
+      "id": "birch/policy_id",
+      "tag": "policy_id",
+      "question": "Damage covered by PL-311",
+      "expected": [
+        17
+      ],
+      "filters": {},
+      "ranked": [
+        17
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/missing_id",
+      "tag": "missing_id",
+      "question": "Payment for AP-400",
+      "expected": [],
+      "filters": {},
+      "ranked": [],
+      "metrics": {
+        "abstained": true
+      },
+      "issues": []
+    },
+    {
+      "id": "birch/missing_topic",
+      "tag": "missing_topic",
+      "question": "Atlas employee pension contributions",
+      "expected": [],
+      "filters": {},
+      "ranked": [
+        6,
+        6,
+        0,
+        1,
+        9,
+        2,
+        3,
+        11,
+        14,
+        18
+      ],
+      "metrics": {
+        "abstained": false
+      },
+      "issues": [
+        "false_positive",
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "birch/wrong_currency",
+      "tag": "wrong_currency",
+      "question": "Lumen GBP software subscription",
+      "expected": [],
+      "filters": {},
+      "ranked": [
+        4,
+        8,
+        15,
+        12,
+        0,
+        1,
+        9,
+        2,
+        11,
+        10,
+        13,
+        5,
+        19
+      ],
+      "metrics": {
+        "abstained": false
+      },
+      "issues": [
+        "false_positive"
+      ]
+    },
+    {
+      "id": "birch/foreign",
+      "tag": "foreign",
+      "question": "Invoice AP-420",
+      "expected": [],
+      "filters": {},
+      "ranked": [],
+      "metrics": {
+        "abstained": true
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/identifier",
+      "tag": "identifier",
+      "question": "Total for invoice AP-421?",
+      "expected": [
+        2
+      ],
+      "filters": {},
+      "ranked": [
+        2
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/revision",
+      "tag": "revision",
+      "question": "Current total for AP-420?",
+      "expected": [
+        0
+      ],
+      "filters": {},
+      "ranked": [
+        0,
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/revision_history",
+      "tag": "revision_history",
+      "question": "Compare both versions of AP-420",
+      "expected": [
+        0,
+        1
+      ],
+      "filters": {},
+      "ranked": [
+        0,
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/duplicate",
+      "tag": "duplicate",
+      "question": "Find AP-425",
+      "expected": [
+        6
+      ],
+      "filters": {},
+      "ranked": [
+        6,
+        6
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": [
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "dune/comparison",
+      "tag": "comparison",
+      "question": "Compare AP-426 with AP-432",
+      "expected": [
+        8,
+        14
+      ],
+      "filters": {},
+      "ranked": [
+        8,
+        14
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/currency",
+      "tag": "currency",
+      "question": "Orbit EUR software subscription",
+      "expected": [
+        11
+      ],
+      "filters": {},
+      "ranked": [
+        11,
+        12,
+        14,
+        0,
+        1,
+        9,
+        2,
+        4,
+        8,
+        15,
+        6,
+        6,
+        3,
+        18
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/explicit_filter",
+      "tag": "explicit_filter",
+      "question": "Orbit software subscription",
+      "expected": [
+        0,
+        9
+      ],
+      "filters": {
+        "currency": "USD",
+        "revision": "current"
+      },
+      "ranked": [],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_10": 0.0
+      },
+      "issues": [
+        "empty",
+        "missing_at_10"
+      ]
+    },
+    {
+      "id": "dune/multi",
+      "tag": "multi",
+      "question": "All current Orbit invoices",
+      "expected": [
+        0,
+        2,
+        3,
+        6,
+        9,
+        11,
+        14
+      ],
+      "filters": {},
+      "ranked": [
+        6,
+        6,
+        0,
+        9,
+        2,
+        3,
+        11,
+        14,
+        1,
+        18,
+        4,
+        10,
+        8,
+        15,
+        13,
+        12,
+        5
+      ],
+      "metrics": {
+        "recall_at_5": 0.5714285714285714,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 0.9132861715058802
+      },
+      "issues": [
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "dune/status",
+      "tag": "status",
+      "question": "Paid Sage invoices",
+      "expected": [
+        5,
+        8
+      ],
+      "filters": {},
+      "ranked": [
+        8,
+        5,
+        9,
+        3,
+        14,
+        4,
+        10,
+        15,
+        13,
+        12,
+        19
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/paraphrase",
+      "tag": "paraphrase",
+      "question": "How many approvals for sending money to Orbit?",
+      "expected": [
+        18
+      ],
+      "filters": {},
+      "ranked": [
+        6,
+        6,
+        0,
+        1,
+        9,
+        2,
+        3,
+        11,
+        14,
+        18
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 0.1,
+        "ndcg_at_10": 0.2890648263178879
+      },
+      "issues": [
+        "wrong_first",
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "dune/insurance",
+      "tag": "insurance",
+      "question": "Is rising water covered at dune?",
+      "expected": [
+        16
+      ],
+      "filters": {},
+      "ranked": [],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_10": 0.0
+      },
+      "issues": [
+        "empty",
+        "missing_at_10"
+      ]
+    },
+    {
+      "id": "dune/policy_id",
+      "tag": "policy_id",
+      "question": "Damage covered by PL-421",
+      "expected": [
+        17
+      ],
+      "filters": {},
+      "ranked": [
+        17
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/missing_id",
+      "tag": "missing_id",
+      "question": "Payment for AP-510",
+      "expected": [],
+      "filters": {},
+      "ranked": [],
+      "metrics": {
+        "abstained": true
+      },
+      "issues": []
+    },
+    {
+      "id": "dune/missing_topic",
+      "tag": "missing_topic",
+      "question": "Orbit employee pension contributions",
+      "expected": [],
+      "filters": {},
+      "ranked": [
+        6,
+        6,
+        0,
+        1,
+        9,
+        2,
+        3,
+        11,
+        14,
+        18
+      ],
+      "metrics": {
+        "abstained": false
+      },
+      "issues": [
+        "false_positive",
+        "duplicate_at_10"
+      ]
+    },
+    {
+      "id": "dune/wrong_currency",
+      "tag": "wrong_currency",
+      "question": "Sage GBP software subscription",
+      "expected": [],
+      "filters": {},
+      "ranked": [
+        4,
+        8,
+        15,
+        12,
+        0,
+        1,
+        9,
+        2,
+        11,
+        10,
+        13,
+        5,
+        19
+      ],
+      "metrics": {
+        "abstained": false
+      },
+      "issues": [
+        "false_positive"
+      ]
+    },
+    {
+      "id": "dune/foreign",
+      "tag": "foreign",
+      "question": "Invoice AP-310",
+      "expected": [],
+      "filters": {},
+      "ranked": [],
+      "metrics": {
+        "abstained": true
+      },
+      "issues": []
+    }
+  ]
+}

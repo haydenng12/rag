@@ -17,6 +17,8 @@ class Context(unittest.TestCase):
             shutil.copy("CONTEXT.md", root)
             (root / "docs").mkdir()
             shutil.copy("docs/MODULES.md", root / "docs")
+            (root / "evaluation").mkdir()
+            shutil.copy("evaluation/README.md", root / "evaluation")
             self.assertEqual(check(root), [])
             (root / "workflow/02_implement/output/structure-001.md").unlink()
             self.assertTrue(any("Missing upstream" in error for error in check(root)))

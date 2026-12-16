@@ -1,9 +1,9 @@
 # Document intelligence roadmap and handoff
 
 ## Resume
-**structure-001 published on main at 1e38aca · human review pending · Phase 1 partial.** The baseline was b02625e. The CLI, SQLite snapshots and offline defaults remain. Internal import paths changed. See [handoff](workflow/04_handoff/output/structure-001.md) and [verification](workflow/03_verify/output/structure-001.md).
+**eval-002 complete · human review pending · Phase 1 partial.** Read the [evaluation protocol and findings](evaluation/README.md), [verification](workflow/03_verify/output/eval-002.md) and [handoff](workflow/04_handoff/output/eval-002.md). Baseline 32b4923, no runtime changes. Across 24 held-out positives Recall@10 was 0.8333. Four of eight negatives abstained. The synthetic splits share templates. Use development for tuning.
 
-**Active: eval-002 — fixtures frozen, measurement pending** — start [scope](workflow/01_scope/CONTEXT.md) using [Evaluation](docs/MODULES.md#evaluation) and evaluation/datasets/smoke.json. Define a separate synthetic challenge set with more than five competing records per query, negatives, duplicates, revision conflicts, mixed currencies, multiple workspaces and paraphrases. Freeze development and held-out splits before tuning. Capture per-query failures, Recall@5/10, MRR, NDCG@10 and negative abstention. Preserve the smoke set. No external providers needed.
+**Next: ci-003** — start [scope](workflow/01_scope/CONTEXT.md). Diagnose hosted validation and document a reproducible clean Python environment before closing Phase 1. Check the latest run and job annotations, distinguish platform failures from test failures and preserve existing coverage. Do not change billing or account settings.
 
 Run from the repository root with Python 3.12 and requirements.txt installed. Use python -m scripts.check_context, python -m unittest discover -s tests -v and python -m evaluation.benchmarks.smoke. Check the latest Actions result separately. [Hosted run 49720217975](https://github.com/haydenng12/rag/actions/runs/49720217975) failed without recorded steps. Check run annotations before changing tests. No customer data, authentication, OCR, automated financial calculations or claim verification are available for a pilot yet.
 
@@ -11,7 +11,7 @@ Run from the repository root with Python 3.12 and requirements.txt installed. Us
 
 - [x] Package boundaries, module map, stage contracts and editable review records
 - [x] Offline CLI, regression suites and synthetic retrieval smoke baseline
-- [ ] Representative held-out evaluation and failure analysis (eval-002)
+- [x] Synthetic held-out evaluation and failure analysis (eval-002)
 - [ ] Verify hosted CI and document reproducible integration environments
 
 ## Milestones
@@ -38,3 +38,7 @@ Run from the repository root with Python 3.12 and requirements.txt installed. Us
 - M7 · Published runtime cf8a1f7 and workflow 1e38aca with matching local and GitHub tree hashes. Job 153161722268 returned no steps and BlobNotFound on log retrieval. Cause unknown. Local checks remain reproducible. Track hosted validation separately from eval-002.
 - E1 · Scoped eval-002 against 32b4923. Next freeze synthetic labels before measuring.
 - E2 · Froze 80 synthetic sources and 64 queries across four workspaces before measuring. SHA256SUMS pins both splits. Next implement scoring without changing retrieval.
+- E3 · Added full-ranking evaluator and analytical metric tests. Development Recall@10 0.8333. No tuning. Next verify held-out replay and inspect errors.
+- E4 · Verified clean export with 30 tests and identical smoke and challenge reports. Held-out negative abstention 4/8. See evaluation/README.md for limitations.
+- E5 · Recorded eval-002 handoff. Next ci-003. Runtime fixes belong to the metadata and retrieval milestones.
+- E6 · Final export caught a missing evaluation README in the isolated context-test fixture. Included the linked file and reran the clean checks.

@@ -17,3 +17,5 @@ src/__main__.py owns CLI arguments and uses observability/logging_config.py. Kee
 
 ## Evaluation
 evaluation/datasets/smoke.json defines questions, optional filters and expected relative file#location keys. evaluation/benchmarks/smoke.py ranks five hits using a temporary database. evaluation/metrics/ranking.py measures recall and reciprocal rank for positives and abstention for negatives. evaluation/reports/baseline.json is the reviewed comparison target only after human review. Compare cases before updating it. Test tests/unit/test_ranking.py.
+
+For eval-002 read [the challenge protocol](../evaluation/README.md). The development replay and group integrity checks are in tests/integration/test_challenge.py. Analytical cutoffs and duplicate scoring are in tests/unit/test_challenge.py. Keep held-out evaluation out of routine tuning.
