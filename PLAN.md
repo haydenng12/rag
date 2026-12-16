@@ -1,9 +1,9 @@
 # Document intelligence roadmap and handoff
 
 ## Resume
-**ci-003 · local verification passed, hosted validation blocked before execution.** See [evidence](workflow/03_verify/output/ci-003.md), [handoff](workflow/04_handoff/output/ci-003.md) and [setup](docs/SETUP.md). Run python -m scripts.verify with Python 3.12. After the owner resolves the Actions startup restriction, dispatch Pipeline tests and record a successful run before closing Phase 1.
+**ci-003 complete · Phase 1 verified locally and on GitHub Actions.** See [evidence](workflow/03_verify/output/ci-003.md), [handoff](workflow/04_handoff/output/ci-003.md) and [setup](docs/SETUP.md). Run python -m scripts.verify with Python 3.12. Hosted [run 49722260765](https://github.com/haydenng12/rag/actions/runs/49722260765) passed on 5278674.
 
-**Next independent task: layout-004** — scope synthetic invoice table and mixed-page PDF fixtures, provenance and row fidelity tests. Keep the [evaluation baseline](evaluation/README.md) intact. Only synthetic data is appropriate at this stage.
+**Next task: layout-004** — scope synthetic invoice table and mixed-page PDF fixtures, provenance and row fidelity tests. Keep the [evaluation baseline](evaluation/README.md) intact. Only synthetic data is appropriate at this stage.
 
 ## Foundation checklist
 
@@ -11,11 +11,11 @@
 - [x] Offline CLI, regression suites and synthetic retrieval smoke baseline
 - [x] Synthetic held-out evaluation and failure analysis (eval-002)
 - [x] Document and test isolated Python verification
-- [ ] Confirm successful hosted verification on main
+- [x] Confirm successful hosted verification on main
 
 ## Milestones
 
-- [ ] **1 · Foundations** — separate module contracts, add stage routing, synthetic fixtures, labeled retrieval evaluation and reproducible benchmarks. Exit with documented baselines and failure examples.
+- [x] **1 · Foundations** — separate module contracts, add stage routing, synthetic fixtures, labeled retrieval evaluation and reproducible benchmarks. Exit with documented baselines and failure examples.
 - [ ] **2 · Document intelligence** — classify files, compare OCR and layout parsers on scans and tables, preserve page boxes and headers. Test partial scans, merged cells, formula caches and parent/child context. Exit with measured OCR and row fidelity.
 - [ ] **3 · Metadata** — version universal, accounting and insurance schemas. Capture entity, period, accounts, amounts, tax, line items, policy coverage and field provenance. Combine native values, rules and constrained extraction. Validate totals and route uncertain or conflicting values for review. Measure field precision and recall.
 - [ ] **4 · Storage and security** — migrate via tested rollback to PostgreSQL and pgvector. Add incremental hashes, revisions, duplicate detection and deletion. Enforce authentication, MFA, tenant/client/document authorization and RLS before every lookup. Test denied access, backups, encryption, retention, redaction and audit trails.
@@ -44,3 +44,4 @@
 - C1 · Scoped isolated installation and hosted diagnostics on a56cc83.
 - C2 · Verified the original tests on an isolated install. Pinned the eight resolved transitive dependencies and unified local and hosted verification.
 - C3 · Confirmed pre-execution restriction via Actions annotation. Documented clean and offline verification, manual dispatch and layout-004 handoff.
+- C4 · Actions run 49722260765 on 5278674 passed, including the isolated verification step. Phase 1 complete. Continue with layout-004.
