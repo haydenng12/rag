@@ -19,3 +19,7 @@ The first query should return row 2 of ledger.csv with a due date of 2026-06-01.
 [Setup and model options](docs/SETUP.md) · [Architecture, metadata and limitations](docs/README.md)
 
 **Data boundary** — This is a local single-operator CLI for trusted files. Each workspace has its own plaintext database. Anyone with filesystem access can read it. Before using live client records, arrange access controls, encrypted storage, backups and retention, and review any external processing. Keep private documents outside the repository. Check answers against originals.
+
+## Development
+
+Start with [the roadmap and current handoff](PLAN.md), [task routing](CONTEXT.md) and [module map](docs/MODULES.md). The [review workflow](workflow/README.md) explains the editable checkpoints. Run `python -m unittest discover -s tests -v` and `python -m evaluation.benchmarks.smoke` from the root.

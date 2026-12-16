@@ -1,8 +1,9 @@
-from src.security.workspace import index_path
 import json
 import sqlite3
 from contextlib import closing
 
+
+from src.security.workspace import index_path
 
 class Store:
     """One SQLite file per workspace. Readers see a consistent snapshot."""
