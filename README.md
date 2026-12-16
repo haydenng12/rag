@@ -25,3 +25,5 @@ The first query should return row 2 of ledger.csv with a due date of 2026-06-01.
 Start with [the roadmap and current handoff](PLAN.md), [task routing](CONTEXT.md) and [module map](docs/MODULES.md). The [review workflow](workflow/README.md) explains the editable checkpoints. Run `python -m unittest discover -s tests -v` and `python -m evaluation.benchmarks.smoke` from the root.
 
 See the [retrieval benchmark](evaluation/README.md) for synthetic evaluation commands, frozen reports and known failure cases.
+
+Use `python -m src inspect-pdf invoice.pdf` to check a PDF before indexing. See [layout support and limits](docs/README.md#digital-pdf-layout) for row citations, mixed pages and reindexing.

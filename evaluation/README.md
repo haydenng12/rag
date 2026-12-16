@@ -31,3 +31,9 @@ Look at expected, ranked, metrics and issues together. Issues flag empty positiv
 - Missing and foreign invoice IDs yielded empty results. Unsupported vendor topics and nonexistent GBP requests returned irrelevant matches. Free text currency names do not enforce currency filters.
 - In elm/currency, record 11 ranks fifth for “euros”. In elm/status, the two settled invoices rank third and seventh. In elm/paraphrase, signature instructions rank tenth. Shared vendor terms can dominate meaning.
 - Duplicate copies both surface. Current and superseded versions can coexist in results. A correct first hit does not establish that the system understands supersession.
+
+## PDF layout probe
+
+Run `python -m evaluation.benchmarks.layout`. The fixture draws two synthetic digital invoices on separate pages with 5 line items, 4 columns, a wrapped description, a signed credit, blanks, a zero and a thousands separator. The expected values and positions come from the drawing inputs. Each cell must match its physical row, column, normalized header, empty state and normalized text. Exact rows require all columns. Test coordinates, mixed pages and error handling separately with `python -m unittest discover -s tests -p test_layout.py`.
+
+The prior pypdf reader kept 4 of 5 visible rows on a single line, without explicit cell associations. This diagnostic measures line continuity only. The new reader recovered 5 of 5 exact rows and 20 of 20 labeled cells on this fixture. These are regression checks for one layout family, not field accuracy estimates. See [sample output](reports/layout.json).

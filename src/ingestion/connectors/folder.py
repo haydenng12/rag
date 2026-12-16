@@ -17,6 +17,6 @@ def documents(folder):
 
 
 def read(path, extra):
-    for location, text in sections(path):
-        if text.strip():
-            yield location, text, enrich(text, extra)
+    for section in sections(path):
+        if section.text.strip():
+            yield section, enrich(section.text, extra, context=section.context)

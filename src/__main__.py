@@ -6,6 +6,7 @@ from pathlib import Path
 import httpx
 import yaml
 
+from src.ingestion.parsers.pdf import inspect_pdf
 from src.observability.logging_config import configure
 from src.inference.inference_engine import ask
 from src.rag.indexing.indexer import index
@@ -18,6 +19,8 @@ def main(argv=None):
     build = commands.add_parser("index", help="Replace a workspace from a complete folder")
     build.add_argument("workspace")
     build.add_argument("folder", type=Path)
+    inspect = commands.add_parser("inspect-pdf", help="Check layout and OCR readiness")
+    inspect.add_argument("file", type=Path)
     query = commands.add_parser("ask")
     query.add_argument("workspace")
     query.add_argument("question")
@@ -28,6 +31,9 @@ def main(argv=None):
     configure()
     config = yaml.safe_load(Path("config/model_config.yaml").read_text())
     try:
+        if args.command == "inspect-pdf":
+            print(json.dumps(inspect_pdf(args.file), indent=2))
+            return
         store = Store(Path(os.getenv("RAG_DB", "data/vectordb")), args.workspace)
         if args.command == "index":
             result = index(args.folder, store, config)

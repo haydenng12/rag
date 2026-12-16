@@ -137,7 +137,8 @@ class Pipeline(unittest.TestCase):
                 NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
             stream = DecodedStreamObject()
             stream.set_data(f"BT /F1 12 Tf 15 150 Td ({label}) Tj ET".encode())
-            page[NameObject("/Contents")] = stream
+            # PDF streams must be indirect objects for standards-compliant readers.
+            page[NameObject("/Contents")] = writer._add_object(stream)
         writer.write(self.root / "statement.pdf")
         index(self.root, self.store, self.config)
         hit, = self.search("Alder", vendor="alder")

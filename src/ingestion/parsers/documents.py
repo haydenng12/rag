@@ -1,6 +1,9 @@
 import csv
 from datetime import datetime
 
+from . import pdf
+from .section import Section
+
 FORMATS = {".md", ".txt", ".pdf", ".csv", ".xlsx", ".docx"}
 
 
@@ -16,18 +19,13 @@ def records(rows, label):
             name = header[i] if i < len(header) else None
             lines.append(f"{name or f'Column {i+1}'}: {value}")
         if lines:
-            yield f"{label} row {number}", "\n".join(lines)
+            yield Section(f"{label} row {number}", "\n".join(lines), dict(kind="record", row=number, table=label))
 
 
 def sections(path):
     ext = path.suffix.lower()
     if ext == ".pdf":
-        from pypdf import PdfReader
-        for i, page in enumerate(PdfReader(path).pages, 1):
-            text = page.extract_text()
-            if not text.strip():
-                raise ValueError(f"{path.name} page {i} needs OCR or blank page removal")
-            yield f"page {i}", text
+        yield from pdf.sections(path)
     elif ext == ".csv":
         with path.open(encoding="utf-8-sig", newline="") as stream:
             yield from records(csv.reader(stream), "CSV")
@@ -42,8 +40,8 @@ def sections(path):
     elif ext == ".docx":
         from docx import Document
         doc = Document(path)
-        yield "body", "\n".join(p.text for p in doc.paragraphs)
+        yield Section("body", "\n".join(p.text for p in doc.paragraphs))
         for i, table in enumerate(doc.tables, 1):
             yield from records(([c.text for c in row.cells] for row in table.rows), f"table {i}")
     else:
-        yield "body", path.read_text(encoding="utf-8-sig")
+        yield Section("body", path.read_text(encoding="utf-8-sig"))

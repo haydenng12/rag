@@ -1,9 +1,16 @@
 # Document intelligence roadmap and handoff
 
 ## Resume
-**ci-003 complete · Phase 1 verified locally and on GitHub Actions.** See [evidence](workflow/03_verify/output/ci-003.md), [handoff](workflow/04_handoff/output/ci-003.md) and [setup](docs/SETUP.md). Run python -m scripts.verify with Python 3.12. Hosted [run 49722260765](https://github.com/haydenng12/rag/actions/runs/49722260765) passed on 5278674.
+**layout-004 complete · Phase 2 in progress.** See [verification](workflow/03_verify/output/layout-004.md), [handoff](workflow/04_handoff/output/layout-004.md) and [digital PDF limits](docs/README.md#digital-pdf-layout). Run python -m scripts.verify --heldout and python -m evaluation.benchmarks.layout. Reindex existing PDF workspaces to populate row evidence.
 
-**Next task: layout-004** — scope synthetic invoice table and mixed-page PDF fixtures, provenance and row fidelity tests. Keep the [evaluation baseline](evaluation/README.md) intact. Only synthetic data is appropriate at this stage.
+**Next: ocr-005** — scope readable raster invoice fixtures, compare local OCR accuracy and implement optional page-level OCR with explicit review of incomplete or uncertain results. Use synthetic inputs. Preserve frozen retrieval reports.
+
+## Document intelligence checklist
+
+- [x] Ruled digital PDF grids, row and cell locations, mixed-page diagnostics and synthetic fidelity probe
+- [ ] Local OCR evaluation, confidence and reviewed fallback
+- [ ] Complex spreadsheets, merged cells, formula caches and multi-page or borderless tables
+- [ ] Structure-aware parent and child retrieval with fidelity tests across formats
 
 ## Foundation checklist
 
@@ -45,3 +52,6 @@
 - C2 · Verified the original tests on an isolated install. Pinned the eight resolved transitive dependencies and unified local and hosted verification.
 - C3 · Confirmed pre-execution restriction via Actions annotation. Documented clean and offline verification, manual dispatch and layout-004 handoff.
 - C4 · Actions run 49722260765 on 5278674 passed, including the isolated verification step. Phase 1 complete. Continue with layout-004.
+- L1 · Scoped layout-004 against 5afc8f6. Inspect synthetic digital and mixed documents before selecting OCR.
+- L2 · Added digital grid extraction, cell evidence, mixed-page inspection, atomic rejection and synthetic layout evaluation. Next run isolated regression checks.
+- L3 · Verified 40 tests and unchanged held-out replay. Synthetic layout probe recovered all 20 labeled cells. Continue with ocr-005.

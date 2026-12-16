@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "expected_rows": 5,
+    "extracted_rows": 5,
+    "exact_rows": 5,
+    "expected_cells": 20,
+    "header_matches": 20,
+    "cell_matches": 20,
+    "flat_rows_on_one_line": 4
+  },
+  "errors": []
+}

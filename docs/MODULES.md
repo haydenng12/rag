@@ -1,7 +1,7 @@
 # Module map
 
 ## Input
-src/ingestion/connectors/folder.py handles discovery and sidecars. parsers/documents.py yields location and text pairs. processing/extraction/metadata.py merges domain values and overrides. domains/base checks primitive values, accounting handles labeled fields and numeric/date normalization, insurance recognizes policy IDs. Keep schema changes consistent with querying/filtering/constraints.py. Test with tests/unit/test_metadata.py and tests/integration/test_pipeline.py.
+src/ingestion/connectors/folder.py handles discovery and sidecars. parsers/documents.py yields Section objects with location, text, provenance and optional page context. parsers/pdf.py owns grid extraction and page inspection. processing/extraction/metadata.py merges domain values and overrides. domains/base checks primitive values, accounting handles labeled fields and numeric/date normalization, insurance recognizes policy IDs. Keep schema changes consistent with querying/filtering/constraints.py. Test with tests/unit/test_metadata.py and tests/integration/test_pipeline.py.
 
 ## Index
 src/rag/indexing/indexer.py assembles sections and processing/chunking/windows.py chunks. rag/embeddings/embedder.py consumes processing/normalization/tokenizer.py terms or calls Ollama. storage/vector_store.py atomically replaces snapshots and uses security/workspace.py for paths. Each row contains source, location, part, text, metadata, terms and vector. Changing row meaning requires a migration or explicit rebuild. Test integration and security suites.

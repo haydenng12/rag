@@ -10,11 +10,13 @@ def index(folder, store, config):
     files = 0
     for source, sections in documents(folder):
         start = len(rows)
-        for location, text, meta in sections:
-            for part, chunk in enumerate(chunks(text), 1):
+        for section, meta in sections:
+            for part, chunk in enumerate(chunks(section.text), 1):
                 content = " ".join([source, *meta.keys(), *meta.values(), chunk])
-                rows.append(dict(source=source, location=location, part=part, text=chunk,
+                rows.append(dict(source=source, location=section.location, part=part, text=chunk,
                                  metadata=meta, terms=sparse(content)))
+                if section.provenance:
+                    rows[-1]["provenance"] = section.provenance
         if start == len(rows):
             raise ValueError(f"No readable content in {source}")
         files += 1

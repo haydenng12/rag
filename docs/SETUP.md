@@ -34,7 +34,7 @@ Index one complete client folder per workspace, e.g. `python -m src index client
 
 ## Reproduce continuous integration
 
-From a clean checkout with Python 3.12, run `py -3.12 -m scripts.verify` on Windows or `python3.12 -m scripts.verify` on Linux/macOS. The command creates and removes its own virtual environment. It installs five direct requirements and constrains eight transitive packages, runs pip check, prints installed versions, checks workflow context and runs all tests. Tests include smoke and development replay. Add `--heldout` for final benchmark verification only. No provider keys or client files are needed.
+From a clean checkout with Python 3.12, run `py -3.12 -m scripts.verify` on Windows or `python3.12 -m scripts.verify` on Linux/macOS. The command creates and removes its own virtual environment. It installs the direct requirements and constrains transitive dependencies, runs pip check, prints installed versions, checks workflow context and runs all tests. Tests include smoke and development replay. Add `--heldout` for final benchmark verification only. No provider keys or client files are needed.
 
 To prepare for offline use, download wheels on a compatible machine with the same Python, OS and architecture. Store them outside the checkout.
 
