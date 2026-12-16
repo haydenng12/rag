@@ -1,15 +1,15 @@
 import argparse
 import json
-import logging.config
 import os
 from pathlib import Path
 
 import httpx
 import yaml
 
+from src.observability.logging_config import configure
 from src.inference.inference_engine import ask
-from src.rag.indexer import index
-from src.rag.vector_store import Store
+from src.rag.indexing.indexer import index
+from src.storage.vector_store import Store
 
 
 def main(argv=None):
@@ -25,7 +25,7 @@ def main(argv=None):
     query.add_argument("--limit", type=int, default=5)
     query.add_argument("--provider", choices=["extractive", "local", "gpt", "claude"])
     args = parser.parse_args(argv)
-    logging.config.dictConfig(yaml.safe_load(Path("config/logging_config.yaml").read_text()))
+    configure()
     config = yaml.safe_load(Path("config/model_config.yaml").read_text())
     try:
         store = Store(Path(os.getenv("RAG_DB", "data/vectordb")), args.workspace)

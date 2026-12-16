@@ -1,6 +1,6 @@
 import json
 
-from src.core.base_llm import LLM
+from src.core.interfaces.base_llm import LLM
 from .templates import SYSTEM
 
 

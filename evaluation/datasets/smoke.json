@@ -1,0 +1,8 @@
+[
+  {"question":"When is INV-42 due?", "expected":["ledger.csv#CSV row 2"]},
+  {"question":"Compare INV-42 and INV-43", "expected":["ledger.csv#CSV row 2","ledger.csv#CSV row 3"]},
+  {"question":"What does coverage exclude?", "expected":["policy.md#body"]},
+  {"question":"paid invoice", "filters":{"status":"paid"}, "expected":["ledger.csv#CSV row 3"]},
+  {"question":"INV-99 total", "expected":[]},
+  {"question":"Is water damage included?", "expected":["policy.md#body"]}
+]

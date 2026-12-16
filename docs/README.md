@@ -7,7 +7,7 @@
 
 ## Metadata
 
-Automatic extraction recognizes labeled lines such as Invoice Number, Vendor, Invoice Date, Due Date, Tax Year, Period, Account, Entity, Currency, Tax, Total, Status and Document Type followed by a colon. See src/processing/preprocessor.py for aliases. Extraction applies to the current page, record or body. Unsupported values remain in the source text. For reliable document-wide tags, place a JSON file beside the original, for example statement.pdf.json alongside statement.pdf.
+Automatic extraction recognizes labeled lines such as Invoice Number, Vendor, Invoice Date, Due Date, Tax Year, Period, Account, Entity, Currency, Tax, Total, Status and Document Type followed by a colon. See src/domains/accounting/schema.py for aliases. Extraction applies to the current page, record or body. Unsupported values remain in the source text. For reliable document-wide tags, place a JSON file beside the original, for example statement.pdf.json alongside statement.pdf.
 
 ```json
 {

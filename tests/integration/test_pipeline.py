@@ -5,11 +5,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.inference.inference_engine import ask
-from src.inference.response_parser import parse
-from src.processing.chunking import chunks
-from src.processing.preprocessor import extract, metadata
-from src.rag.indexer import index
-from src.rag.vector_store import Store
+from src.verification.response_parser import parse
+from src.processing.chunking.windows import chunks
+from src.domains.accounting.extractor import extract
+from src.domains.accounting.validator import metadata
+from src.rag.indexing.indexer import index
+from src.storage.vector_store import Store
 
 
 class Pipeline(unittest.TestCase):

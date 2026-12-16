@@ -3,7 +3,7 @@ from collections import Counter
 
 import httpx
 
-from src.processing.tokenizer import tokens
+from src.processing.normalization.tokenizer import tokens
 
 
 def sparse(text):

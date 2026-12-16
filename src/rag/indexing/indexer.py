@@ -1,22 +1,16 @@
 from itertools import batched
 
-from src.processing.chunking import chunks
-from src.processing.preprocessor import FORMATS, read
-from .embedder import dense, sparse
+from src.processing.chunking.windows import chunks
+from src.ingestion.connectors.folder import documents
+from src.rag.embeddings.embedder import dense, sparse
 
 
 def index(folder, store, config):
-    folder = folder.resolve(strict=True)
     rows = []
     files = 0
-    for path in sorted(folder.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in FORMATS:
-            continue
-        if path.is_symlink() or path.with_name(path.name + ".json").is_symlink():
-            raise ValueError("Symlinks are unsupported")
+    for source, sections in documents(folder):
         start = len(rows)
-        source = path.relative_to(folder).as_posix()
-        for location, text, meta in read(path):
+        for location, text, meta in sections:
             for part, chunk in enumerate(chunks(text), 1):
                 content = " ".join([source, *meta.keys(), *meta.values(), chunk])
                 rows.append(dict(source=source, location=location, part=part, text=chunk,

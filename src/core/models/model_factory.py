@@ -1,6 +1,6 @@
-from .claude_client import Claude
-from .gpt_client import GPT
-from .local_llm import Ollama
+from src.core.providers.claude_client import Claude
+from src.core.providers.gpt_client import GPT
+from src.core.providers.local_llm import Ollama
 
 
 def create(config):

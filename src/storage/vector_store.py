@@ -1,5 +1,5 @@
+from src.security.workspace import index_path
 import json
-import re
 import sqlite3
 from contextlib import closing
 
@@ -8,10 +8,8 @@ class Store:
     """One SQLite file per workspace. Readers see a consistent snapshot."""
 
     def __init__(self, root, workspace):
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", workspace):
-            raise ValueError("Invalid workspace")
+        self.path = index_path(root, workspace)
         root.mkdir(parents=True, exist_ok=True)
-        self.path = root / (workspace + ".sqlite3")
 
     def replace(self, model, rows):
         with closing(sqlite3.connect(self.path)) as db, db:

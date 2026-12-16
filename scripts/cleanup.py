@@ -3,7 +3,7 @@ import argparse
 import os
 from pathlib import Path
 
-from src.rag.vector_store import Store
+from src.storage.vector_store import Store
 
 
 def main():

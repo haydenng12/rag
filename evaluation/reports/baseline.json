@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "abstained": 1
+  },
+  "cases": [
+    {
+      "question": "When is INV-42 due?",
+      "expected": [
+        "ledger.csv#CSV row 2"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved": [
+        "ledger.csv#CSV row 2"
+      ]
+    },
+    {
+      "question": "Compare INV-42 and INV-43",
+      "expected": [
+        "ledger.csv#CSV row 2",
+        "ledger.csv#CSV row 3"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved": [
+        "ledger.csv#CSV row 2",
+        "ledger.csv#CSV row 3"
+      ]
+    },
+    {
+      "question": "What does coverage exclude?",
+      "expected": [
+        "policy.md#body"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved": [
+        "policy.md#body"
+      ]
+    },
+    {
+      "question": "paid invoice",
+      "filters": {
+        "status": "paid"
+      },
+      "expected": [
+        "ledger.csv#CSV row 3"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved": [
+        "ledger.csv#CSV row 3"
+      ]
+    },
+    {
+      "question": "INV-99 total",
+      "expected": [],
+      "abstained": true,
+      "retrieved": []
+    },
+    {
+      "question": "Is water damage included?",
+      "expected": [
+        "policy.md#body"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved": [
+        "policy.md#body"
+      ]
+    }
+  ]
+}

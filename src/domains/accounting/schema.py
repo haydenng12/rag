@@ -1,0 +1,15 @@
+FIELDS = {
+    "invoice_number": "invoice (?:number|no[.]?|#)",
+    "document_type": "document type",
+    "vendor": "vendor|supplier",
+    "currency": "currency",
+    "tax_year": "tax year",
+    "invoice_date": "invoice date",
+    "due_date": "due date",
+    "total": "grand total|total|amount due",
+    "tax": "tax|sales tax",
+    "account": "account|account code",
+    "entity": "entity|company",
+    "period": "period|fiscal period",
+    "status": "status|payment status",
+}
