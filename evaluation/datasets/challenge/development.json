@@ -1,0 +1,322 @@
+[
+  {
+    "workspace": "birch",
+    "records": [
+      "Invoice Number: AP-310\nVendor: Atlas\nDescription: software subscription\nTotal: 310.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-310\nVendor: Atlas\nDescription: software subscription\nTotal: 318.00\nCurrency: USD\nStatus: open\nRevision: superseded",
+      "Invoice Number: AP-311\nVendor: Atlas\nDescription: software subscription\nTotal: 320.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-312\nVendor: Atlas\nDescription: office supplies\nTotal: 330.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-313\nVendor: Lumen\nDescription: software subscription\nTotal: 340.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-314\nVendor: Lumen\nDescription: office supplies\nTotal: 350.00\nCurrency: CAD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-315\nVendor: Atlas\nDescription: office supplies\nTotal: 360.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-315\nVendor: Atlas\nDescription: office supplies\nTotal: 360.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-316\nVendor: Lumen\nDescription: software subscription\nTotal: 370.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-317\nVendor: Atlas\nDescription: software subscription\nTotal: 380.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-318\nVendor: Lumen\nDescription: office supplies\nTotal: 390.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-319\nVendor: Atlas\nDescription: software subscription\nTotal: 400.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AP-320\nVendor: Lumen\nDescription: software subscription\nTotal: 410.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AP-321\nVendor: Lumen\nDescription: office supplies\nTotal: 420.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-322\nVendor: Atlas\nDescription: office supplies\nTotal: 430.00\nCurrency: EUR\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-323\nVendor: Lumen\nDescription: software subscription\nTotal: 440.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Policy ID: PL-310\nProperty coverage excludes flood damage.",
+      "Policy ID: PL-311\nProperty coverage includes hail damage.",
+      "Atlas remittance instructions require two signatures for wire transfers.",
+      "Lumen accepts paper checks until the last business day of each month."
+    ],
+    "cases": [
+      {
+        "tag": "identifier",
+        "question": "Total for invoice AP-311?",
+        "expected": [
+          2
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision",
+        "question": "Current total for AP-310?",
+        "expected": [
+          0
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision_history",
+        "question": "Compare both versions of AP-310",
+        "expected": [
+          0,
+          1
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "duplicate",
+        "question": "Find AP-315",
+        "expected": [
+          6
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "comparison",
+        "question": "Compare AP-316 with AP-322",
+        "expected": [
+          8,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "currency",
+        "question": "Atlas EUR software subscription",
+        "expected": [
+          11
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "explicit_filter",
+        "question": "Atlas software subscription",
+        "expected": [
+          0,
+          9
+        ],
+        "filters": {
+          "currency": "USD",
+          "revision": "current"
+        }
+      },
+      {
+        "tag": "multi",
+        "question": "All current Atlas invoices",
+        "expected": [
+          0,
+          2,
+          3,
+          6,
+          9,
+          11,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "status",
+        "question": "Paid Lumen invoices",
+        "expected": [
+          5,
+          8
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "paraphrase",
+        "question": "How many approvals for sending money to Atlas?",
+        "expected": [
+          18
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "insurance",
+        "question": "Is rising water covered at birch?",
+        "expected": [
+          16
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "policy_id",
+        "question": "Damage covered by PL-311",
+        "expected": [
+          17
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "missing_id",
+        "question": "Payment for AP-400",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "missing_topic",
+        "question": "Atlas employee pension contributions",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "wrong_currency",
+        "question": "Lumen GBP software subscription",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "foreign",
+        "question": "Invoice AP-420",
+        "expected": [],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "workspace": "dune",
+    "records": [
+      "Invoice Number: AP-420\nVendor: Orbit\nDescription: software subscription\nTotal: 420.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-420\nVendor: Orbit\nDescription: software subscription\nTotal: 428.00\nCurrency: USD\nStatus: open\nRevision: superseded",
+      "Invoice Number: AP-421\nVendor: Orbit\nDescription: software subscription\nTotal: 430.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-422\nVendor: Orbit\nDescription: office supplies\nTotal: 440.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-423\nVendor: Sage\nDescription: software subscription\nTotal: 450.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-424\nVendor: Sage\nDescription: office supplies\nTotal: 460.00\nCurrency: CAD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-425\nVendor: Orbit\nDescription: office supplies\nTotal: 470.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-425\nVendor: Orbit\nDescription: office supplies\nTotal: 470.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-426\nVendor: Sage\nDescription: software subscription\nTotal: 480.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-427\nVendor: Orbit\nDescription: software subscription\nTotal: 490.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-428\nVendor: Sage\nDescription: office supplies\nTotal: 500.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-429\nVendor: Orbit\nDescription: software subscription\nTotal: 510.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AP-430\nVendor: Sage\nDescription: software subscription\nTotal: 520.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AP-431\nVendor: Sage\nDescription: office supplies\nTotal: 530.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AP-432\nVendor: Orbit\nDescription: office supplies\nTotal: 540.00\nCurrency: EUR\nStatus: paid\nRevision: current",
+      "Invoice Number: AP-433\nVendor: Sage\nDescription: software subscription\nTotal: 550.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Policy ID: PL-420\nProperty coverage excludes flood damage.",
+      "Policy ID: PL-421\nProperty coverage includes hail damage.",
+      "Orbit remittance instructions require two signatures for wire transfers.",
+      "Sage accepts paper checks until the last business day of each month."
+    ],
+    "cases": [
+      {
+        "tag": "identifier",
+        "question": "Total for invoice AP-421?",
+        "expected": [
+          2
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision",
+        "question": "Current total for AP-420?",
+        "expected": [
+          0
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision_history",
+        "question": "Compare both versions of AP-420",
+        "expected": [
+          0,
+          1
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "duplicate",
+        "question": "Find AP-425",
+        "expected": [
+          6
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "comparison",
+        "question": "Compare AP-426 with AP-432",
+        "expected": [
+          8,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "currency",
+        "question": "Orbit EUR software subscription",
+        "expected": [
+          11
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "explicit_filter",
+        "question": "Orbit software subscription",
+        "expected": [
+          0,
+          9
+        ],
+        "filters": {
+          "currency": "USD",
+          "revision": "current"
+        }
+      },
+      {
+        "tag": "multi",
+        "question": "All current Orbit invoices",
+        "expected": [
+          0,
+          2,
+          3,
+          6,
+          9,
+          11,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "status",
+        "question": "Paid Sage invoices",
+        "expected": [
+          5,
+          8
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "paraphrase",
+        "question": "How many approvals for sending money to Orbit?",
+        "expected": [
+          18
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "insurance",
+        "question": "Is rising water covered at dune?",
+        "expected": [
+          16
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "policy_id",
+        "question": "Damage covered by PL-421",
+        "expected": [
+          17
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "missing_id",
+        "question": "Payment for AP-510",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "missing_topic",
+        "question": "Orbit employee pension contributions",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "wrong_currency",
+        "question": "Sage GBP software subscription",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "foreign",
+        "question": "Invoice AP-310",
+        "expected": [],
+        "filters": {}
+      }
+    ]
+  }
+]

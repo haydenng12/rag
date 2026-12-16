@@ -1,0 +1,3 @@
+# eval-002 · Retrieval challenge
+
+Measure current offline retrieval on separate synthetic development and held-out workspaces. Freeze records, labels and case membership before evaluation. Include similar IDs, cross-client distractors, revisions, duplicate sources, currencies, paraphrases, insurance and unanswerable questions. Require over ten indexed records per search. Report per-case failures, macro Recall@5/10, reciprocal rank through ten, binary NDCG@10 and separate negative abstention. Exercise real indexing, check split integrity, preserve smoke replay and test metrics by hand. No tuning, live data, hosted inference or runtime changes. Human review pending.

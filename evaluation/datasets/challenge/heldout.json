@@ -1,0 +1,322 @@
+[
+  {
+    "workspace": "elm",
+    "records": [
+      "Invoice Number: AR-670\nVendor: Zephyr\nDescription: fleet maintenance\nTotal: 670.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-670\nVendor: Zephyr\nDescription: fleet maintenance\nTotal: 678.00\nCurrency: USD\nStatus: open\nRevision: superseded",
+      "Invoice Number: AR-671\nVendor: Zephyr\nDescription: fleet maintenance\nTotal: 680.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-672\nVendor: Zephyr\nDescription: warehouse rent\nTotal: 690.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-673\nVendor: Reed\nDescription: fleet maintenance\nTotal: 700.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-674\nVendor: Reed\nDescription: warehouse rent\nTotal: 710.00\nCurrency: CAD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-675\nVendor: Zephyr\nDescription: warehouse rent\nTotal: 720.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-675\nVendor: Zephyr\nDescription: warehouse rent\nTotal: 720.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-676\nVendor: Reed\nDescription: fleet maintenance\nTotal: 730.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-677\nVendor: Zephyr\nDescription: fleet maintenance\nTotal: 740.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-678\nVendor: Reed\nDescription: warehouse rent\nTotal: 750.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-679\nVendor: Zephyr\nDescription: fleet maintenance\nTotal: 760.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AR-680\nVendor: Reed\nDescription: fleet maintenance\nTotal: 770.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AR-681\nVendor: Reed\nDescription: warehouse rent\nTotal: 780.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-682\nVendor: Zephyr\nDescription: warehouse rent\nTotal: 790.00\nCurrency: EUR\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-683\nVendor: Reed\nDescription: fleet maintenance\nTotal: 800.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Policy ID: PL-670\nFreight coverage excludes theft from unattended vehicles.",
+      "Policy ID: PL-671\nFreight coverage includes fire damage at depots.",
+      "Zephyr remittance instructions require two signatures for wire transfers.",
+      "Reed accepts paper checks until the last business day of each month."
+    ],
+    "cases": [
+      {
+        "tag": "identifier",
+        "question": "What was billed on AR-671?",
+        "expected": [
+          2
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision",
+        "question": "Latest amount billed on AR-670?",
+        "expected": [
+          0
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision_history",
+        "question": "Compare both versions of AR-670",
+        "expected": [
+          0,
+          1
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "duplicate",
+        "question": "Locate bill AR-675",
+        "expected": [
+          6
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "comparison",
+        "question": "Compare AR-676 with AR-682",
+        "expected": [
+          8,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "currency",
+        "question": "Zephyr fleet maintenance invoices in euros",
+        "expected": [
+          11
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "explicit_filter",
+        "question": "Zephyr fleet maintenance",
+        "expected": [
+          0,
+          9
+        ],
+        "filters": {
+          "currency": "USD",
+          "revision": "current"
+        }
+      },
+      {
+        "tag": "multi",
+        "question": "List every Zephyr invoice excluding outdated versions",
+        "expected": [
+          0,
+          2,
+          3,
+          6,
+          9,
+          11,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "status",
+        "question": "Which Reed bills have been settled?",
+        "expected": [
+          5,
+          8
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "paraphrase",
+        "question": "How many authorizations are needed for bank payments to Zephyr?",
+        "expected": [
+          18
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "insurance",
+        "question": "What if cargo is stolen while the truck is left alone at elm?",
+        "expected": [
+          16
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "policy_id",
+        "question": "Which incidents qualify under PL-671?",
+        "expected": [
+          17
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "missing_id",
+        "question": "Payment for AR-760",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "missing_topic",
+        "question": "Zephyr payroll tax deductions",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "wrong_currency",
+        "question": "Reed GBP fleet maintenance",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "foreign",
+        "question": "Invoice AR-890",
+        "expected": [],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "workspace": "frost",
+    "records": [
+      "Invoice Number: AR-890\nVendor: Nimbus\nDescription: fleet maintenance\nTotal: 890.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-890\nVendor: Nimbus\nDescription: fleet maintenance\nTotal: 898.00\nCurrency: USD\nStatus: open\nRevision: superseded",
+      "Invoice Number: AR-891\nVendor: Nimbus\nDescription: fleet maintenance\nTotal: 900.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-892\nVendor: Nimbus\nDescription: warehouse rent\nTotal: 910.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-893\nVendor: Quartz\nDescription: fleet maintenance\nTotal: 920.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-894\nVendor: Quartz\nDescription: warehouse rent\nTotal: 930.00\nCurrency: CAD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-895\nVendor: Nimbus\nDescription: warehouse rent\nTotal: 940.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-895\nVendor: Nimbus\nDescription: warehouse rent\nTotal: 940.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-896\nVendor: Quartz\nDescription: fleet maintenance\nTotal: 950.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-897\nVendor: Nimbus\nDescription: fleet maintenance\nTotal: 960.00\nCurrency: USD\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-898\nVendor: Quartz\nDescription: warehouse rent\nTotal: 970.00\nCurrency: USD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-899\nVendor: Nimbus\nDescription: fleet maintenance\nTotal: 980.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AR-900\nVendor: Quartz\nDescription: fleet maintenance\nTotal: 990.00\nCurrency: EUR\nStatus: open\nRevision: current",
+      "Invoice Number: AR-901\nVendor: Quartz\nDescription: warehouse rent\nTotal: 1000.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Invoice Number: AR-902\nVendor: Nimbus\nDescription: warehouse rent\nTotal: 1010.00\nCurrency: EUR\nStatus: paid\nRevision: current",
+      "Invoice Number: AR-903\nVendor: Quartz\nDescription: fleet maintenance\nTotal: 1020.00\nCurrency: CAD\nStatus: open\nRevision: current",
+      "Policy ID: PL-890\nFreight coverage excludes theft from unattended vehicles.",
+      "Policy ID: PL-891\nFreight coverage includes fire damage at depots.",
+      "Nimbus remittance instructions require two signatures for wire transfers.",
+      "Quartz accepts paper checks until the last business day of each month."
+    ],
+    "cases": [
+      {
+        "tag": "identifier",
+        "question": "What was billed on AR-891?",
+        "expected": [
+          2
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision",
+        "question": "Latest amount billed on AR-890?",
+        "expected": [
+          0
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "revision_history",
+        "question": "Compare both versions of AR-890",
+        "expected": [
+          0,
+          1
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "duplicate",
+        "question": "Locate bill AR-895",
+        "expected": [
+          6
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "comparison",
+        "question": "Compare AR-896 with AR-902",
+        "expected": [
+          8,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "currency",
+        "question": "Nimbus fleet maintenance invoices in euros",
+        "expected": [
+          11
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "explicit_filter",
+        "question": "Nimbus fleet maintenance",
+        "expected": [
+          0,
+          9
+        ],
+        "filters": {
+          "currency": "USD",
+          "revision": "current"
+        }
+      },
+      {
+        "tag": "multi",
+        "question": "List every Nimbus invoice excluding outdated versions",
+        "expected": [
+          0,
+          2,
+          3,
+          6,
+          9,
+          11,
+          14
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "status",
+        "question": "Which Quartz bills have been settled?",
+        "expected": [
+          5,
+          8
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "paraphrase",
+        "question": "How many authorizations are needed for bank payments to Nimbus?",
+        "expected": [
+          18
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "insurance",
+        "question": "What if cargo is stolen while the truck is left alone at frost?",
+        "expected": [
+          16
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "policy_id",
+        "question": "Which incidents qualify under PL-891?",
+        "expected": [
+          17
+        ],
+        "filters": {}
+      },
+      {
+        "tag": "missing_id",
+        "question": "Payment for AR-980",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "missing_topic",
+        "question": "Nimbus payroll tax deductions",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "wrong_currency",
+        "question": "Quartz GBP fleet maintenance",
+        "expected": [],
+        "filters": {}
+      },
+      {
+        "tag": "foreign",
+        "question": "Invoice AR-670",
+        "expected": [],
+        "filters": {}
+      }
+    ]
+  }
+]
