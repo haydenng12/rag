@@ -1,18 +1,17 @@
 # Document intelligence roadmap and handoff
 
 ## Resume
-**eval-002 complete · human review pending · Phase 1 partial.** Read the [evaluation protocol and findings](evaluation/README.md), [verification](workflow/03_verify/output/eval-002.md) and [handoff](workflow/04_handoff/output/eval-002.md). Baseline 32b4923, no runtime changes. Across 24 held-out positives Recall@10 was 0.8333. Four of eight negatives abstained. The synthetic splits share templates. Use development for tuning.
+**ci-003 · local verification passed, hosted validation blocked before execution.** See [evidence](workflow/03_verify/output/ci-003.md), [handoff](workflow/04_handoff/output/ci-003.md) and [setup](docs/SETUP.md). Run python -m scripts.verify with Python 3.12. After the owner resolves the Actions startup restriction, dispatch Pipeline tests and record a successful run before closing Phase 1.
 
-**Next: ci-003** — start [scope](workflow/01_scope/CONTEXT.md). Diagnose hosted validation and document a reproducible clean Python environment before closing Phase 1. Check the latest run and job annotations, distinguish platform failures from test failures and preserve existing coverage. Do not change billing or account settings.
-
-Run from the repository root with Python 3.12 and requirements.txt installed. Use python -m scripts.check_context, python -m unittest discover -s tests -v and python -m evaluation.benchmarks.smoke. Check the latest Actions result separately. [Hosted run 49720217975](https://github.com/haydenng12/rag/actions/runs/49720217975) failed without recorded steps. Check run annotations before changing tests. No customer data, authentication, OCR, automated financial calculations or claim verification are available for a pilot yet.
+**Next independent task: layout-004** — scope synthetic invoice table and mixed-page PDF fixtures, provenance and row fidelity tests. Keep the [evaluation baseline](evaluation/README.md) intact. Only synthetic data is appropriate at this stage.
 
 ## Foundation checklist
 
 - [x] Package boundaries, module map, stage contracts and editable review records
 - [x] Offline CLI, regression suites and synthetic retrieval smoke baseline
 - [x] Synthetic held-out evaluation and failure analysis (eval-002)
-- [ ] Verify hosted CI and document reproducible integration environments
+- [x] Document and test isolated Python verification
+- [ ] Confirm successful hosted verification on main
 
 ## Milestones
 
@@ -42,3 +41,6 @@ Run from the repository root with Python 3.12 and requirements.txt installed. Us
 - E4 · Verified clean export with 30 tests and identical smoke and challenge reports. Held-out negative abstention 4/8. See evaluation/README.md for limitations.
 - E5 · Recorded eval-002 handoff. Next ci-003. Runtime fixes belong to the metadata and retrieval milestones.
 - E6 · Final export caught a missing evaluation README in the isolated context-test fixture. Included the linked file and reran the clean checks.
+- C1 · Scoped isolated installation and hosted diagnostics on a56cc83.
+- C2 · Verified the original tests on an isolated install. Pinned the eight resolved transitive dependencies and unified local and hosted verification.
+- C3 · Confirmed pre-execution restriction via Actions annotation. Documented clean and offline verification, manual dispatch and layout-004 handoff.
