@@ -1,0 +1,8 @@
+version: 1
+disable_existing_loggers: false
+handlers:
+  stderr:
+    class: logging.StreamHandler
+root:
+  level: WARNING
+  handlers: [stderr]

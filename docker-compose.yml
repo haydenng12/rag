@@ -1,0 +1,8 @@
+services:
+  rag:
+    build: .
+    volumes:
+      - indexes:/app/data
+      - ./documents:/documents:ro
+volumes:
+  indexes:

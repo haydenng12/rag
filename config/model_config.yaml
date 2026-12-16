@@ -1,0 +1,8 @@
+provider: extractive
+models:
+  local: llama3.2
+  gpt: gpt-4.1-mini
+  claude: claude-sonnet-4-6
+ollama_url: http://127.0.0.1:11434
+embedding: sparse  # or an Ollama embedding model such as nomic-embed-text
+max_tokens: 800

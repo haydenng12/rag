@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!config/
+!src/
+!examples/
+**/__pycache__
